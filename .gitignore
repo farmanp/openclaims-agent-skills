@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+.venv
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.cursor/
+
+# OS
+.DS_Store
+._*
+
+# Output files (track examples but not test runs)
+/test-output/
+*.log
+
+# Keep example outputs for reference
+!examples/**/claims.json
+!examples/**/reservoir-levels.json
+!examples/**/state-commitments.json
+!examples/**/timeline-events.json
