@@ -1,0 +1,74 @@
+[
+  {
+    "event_type": "claim.emitted",
+    "event_id": "evt_f5fb63971360",
+    "timestamp": "2026-05-19T18:08:11.368137+00:00",
+    "claim": {
+      "claim_id": "clm_dc9a52ef3d11",
+      "claim_text": "Lake Powell elevation measured at 3,527.99 feet on May 17, 2026",
+      "claim_type": "statistical_claim",
+      "subjects": [
+        "Lake Powell",
+        "reservoir levels",
+        "USBR"
+      ],
+      "temporal": {
+        "asserted_date": "2026-05-17",
+        "valid_from": "2026-05-17",
+        "valid_until": null
+      },
+      "extracted_value": "3527.99"
+    },
+    "source": {
+      "source_id": "src_063ee4940a38",
+      "uri": "https://www.usbr.gov/uc/water/crsp/cs/gcd.html",
+      "source_type": "primary_source",
+      "fetched_at": "2026-05-19T18:08:11.368137+00:00"
+    },
+    "verification": {
+      "confidence": "high",
+      "method": "manual_extraction",
+      "lifecycle_status": "emitted"
+    },
+    "emitter": {
+      "agent_type": "human",
+      "agent_id": "openclaims-agent-skills"
+    }
+  },
+  {
+    "event_type": "claim.emitted",
+    "event_id": "evt_5a4c1e8324ab",
+    "timestamp": "2026-05-19T18:08:18.280513+00:00",
+    "claim": {
+      "claim_id": "clm_a0804491d7aa",
+      "claim_text": "Lake Mead elevation measured at 1,056.32 feet on May 17, 2026",
+      "claim_type": "statistical_claim",
+      "subjects": [
+        "Lake Mead",
+        "reservoir levels",
+        "USBR"
+      ],
+      "temporal": {
+        "asserted_date": "2026-05-17",
+        "valid_from": "2026-05-17",
+        "valid_until": null
+      },
+      "extracted_value": "1056.32"
+    },
+    "source": {
+      "source_id": "src_ea537cf63a93",
+      "uri": "https://www.usbr.gov/lc/region/g4000/hourly/mead-elv.html",
+      "source_type": "primary_source",
+      "fetched_at": "2026-05-19T18:08:18.280513+00:00"
+    },
+    "verification": {
+      "confidence": "high",
+      "method": "manual_extraction",
+      "lifecycle_status": "emitted"
+    },
+    "emitter": {
+      "agent_type": "human",
+      "agent_id": "openclaims-agent-skills"
+    }
+  }
+]
