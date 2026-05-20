@@ -8,6 +8,13 @@ venv/
 env/
 ENV/
 .venv
+.pytest_cache/
+
+# Database files (don't commit claim data)
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
 
 # IDEs
 .vscode/
@@ -30,3 +37,8 @@ ENV/
 !examples/**/reservoir-levels.json
 !examples/**/state-commitments.json
 !examples/**/timeline-events.json
+
+# Node.js
+node_modules/
+package-lock.json
+yarn.lock

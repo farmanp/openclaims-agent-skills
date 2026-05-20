@@ -1,0 +1,15 @@
+{
+  "name": "openclaims",
+  "version": "1.0.0",
+  "description": "OpenClaims MCP server for claim management and lifecycle tracking",
+  "author": {
+    "name": "Farman Ali"
+  },
+  "license": "MIT",
+  "keywords": [
+    "claims",
+    "fact-checking",
+    "journalism",
+    "mcp"
+  ]
+}

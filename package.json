@@ -1,0 +1,11 @@
+{
+  "name": "openclaims-plugin",
+  "version": "1.0.0",
+  "private": true,
+  "description": "OpenClaims MCP server for claim management and lifecycle tracking",
+  "type": "module",
+  "main": "index.js",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

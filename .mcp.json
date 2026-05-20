@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "openclaims": {
+      "type": "stdio",
+      "command": "${CLAUDE_PLUGIN_ROOT}/scripts/mcp-server.cjs"
+    }
+  }
+}
