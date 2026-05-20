@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OpenClaims Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+    <header class="site-header">
+        <div class="brand">
+            <span class="brand-bracket">[</span><span>OPENCLAIMS_DASHBOARD</span><span class="brand-bracket">]</span>
+        </div>
+        <nav aria-label="Primary navigation">
+            <a href="#timeline" data-view="timeline">/timeline</a>
+            <a href="#graph" data-view="graph">/graph</a>
+            <a href="#stats" data-view="stats">/stats</a>
+        </nav>
+        <div class="header-status">
+            <span class="status-indicator">●</span>
+            <span>LIVE</span>
+        </div>
+    </header>
+
+    <main id="top">
+        <!-- Timeline View -->
+        <section id="timeline-view" class="view active">
+            <div class="view-header">
+                <div>
+                    <div class="section-label">CLAIM_TIMELINE</div>
+                    <h1>Browse & Filter Claims</h1>
+                </div>
+            </div>
+
+            <!-- Filters -->
+            <div class="filter-shell">
+                <div class="filter-grid">
+                    <div class="filter-group">
+                        <label>CLAIM_TYPE</label>
+                        <select id="filter-type">
+                            <option value="">All Types</option>
+                            <option value="factual_claim">Factual</option>
+                            <option value="statistical_claim">Statistical</option>
+                            <option value="event_claim">Event</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>CONFIDENCE</label>
+                        <select id="filter-confidence">
+                            <option value="">All Confidence</option>
+                            <option value="high">High</option>
+                            <option value="medium">Medium</option>
+                            <option value="low">Low</option>
+                            <option value="initial">Initial</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>SOURCE_TYPE</label>
+                        <select id="filter-source">
+                            <option value="">All Sources</option>
+                            <option value="primary_source">Primary Source</option>
+                            <option value="news_article">News Article</option>
+                            <option value="research_paper">Research Paper</option>
+                            <option value="dataset">Dataset</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>SEARCH_CLAIMS</label>
+                        <input type="text" id="filter-search" placeholder="Enter search term...">
+                    </div>
+                </div>
+                <div class="filter-actions">
+                    <button class="button primary" onclick="applyFilters()">APPLY_FILTERS</button>
+                    <button class="button secondary" onclick="clearFilters()">CLEAR</button>
+                </div>
+            </div>
+
+            <!-- Claims List -->
+            <div id="claims-container">
+                <div class="loading-state">
+                    <div class="spinner"></div>
+                    <p>LOADING_CLAIMS...</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Graph View -->
+        <section id="graph-view" class="view">
+            <div class="view-header">
+                <div>
+                    <div class="section-label">CLAIM_GRAPH</div>
+                    <h1>Network Visualization</h1>
+                </div>
+            </div>
+
+            <div class="filter-shell">
+                <div class="filter-grid">
+                    <div class="filter-group">
+                        <label>FILTER_BY_SUBJECT</label>
+                        <input type="text" id="graph-subject-filter" placeholder="Enter subject...">
+                    </div>
+                    <div class="filter-group">
+                        <label>MAX_DEPTH</label>
+                        <select id="graph-depth">
+                            <option value="1">1 hop</option>
+                            <option value="2" selected>2 hops</option>
+                            <option value="3">3 hops</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="filter-actions">
+                    <button class="button primary" onclick="loadGraph()">UPDATE_GRAPH</button>
+                </div>
+            </div>
+
+            <div class="graph-shell">
+                <svg id="graph-svg"></svg>
+            </div>
+        </section>
+
+        <!-- Stats View -->
+        <section id="stats-view" class="view">
+            <div class="view-header">
+                <div>
+                    <div class="section-label">ANALYTICS</div>
+                    <h1>Statistics & Metrics</h1>
+                </div>
+            </div>
+
+            <div class="stats-grid" id="stats-cards">
+                <div class="loading-state">
+                    <div class="spinner"></div>
+                    <p>LOADING_STATISTICS...</p>
+                </div>
+            </div>
+
+            <div id="stats-charts"></div>
+        </section>
+    </main>
+
+    <!-- Claim Detail Modal -->
+    <div id="claim-modal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">×</button>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+
+    <footer class="site-footer">
+        <div class="footer-left">
+            <span class="footer-version">[OPENCLAIMS_MCP_SERVER_v0.1]</span>
+        </div>
+        <div class="footer-links">
+            <a href="https://github.com/openclaims-ai/openclaims">/spec</a>
+            <a href="https://github.com/openclaims-ai/openclaims-agent-skills">/repo</a>
+        </div>
+    </footer>
+
+    <script src="timeline.js"></script>
+    <script src="graph.js"></script>
+    <script>
+        // Tab Navigation
+        document.querySelectorAll('nav a[data-view]').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const viewName = link.dataset.view;
+
+                // Update nav links
+                document.querySelectorAll('nav a').forEach(l => l.classList.remove('active'));
+                link.classList.add('active');
+
+                // Update views
+                document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+                document.getElementById(`${viewName}-view`).classList.add('active');
+
+                // Load data for view
+                if (viewName === 'timeline') {
+                    loadClaims();
+                } else if (viewName === 'graph') {
+                    loadGraph();
+                } else if (viewName === 'stats') {
+                    loadStats();
+                }
+            });
+        });
+
+        // Modal
+        function closeModal() {
+            document.getElementById('claim-modal').classList.remove('active');
+        }
+
+        // Close modal on background click
+        document.getElementById('claim-modal').addEventListener('click', (e) => {
+            if (e.target.id === 'claim-modal') {
+                closeModal();
+            }
+        });
+
+        // Initialize
+        loadClaims();
+    </script>
+</body>
+</html>
