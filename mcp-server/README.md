@@ -74,36 +74,126 @@ echo '{"jsonrpc":"2.0","id":1,"method":"tools/list","params":{}}' | python mcp-s
 python mcp-server/server.py --db-path /path/to/custom.db
 ```
 
-### Using from Claude Code
+### Claude Code Setup
 
-The MCP server is designed to be invoked from Claude Code or other MCP clients.
+The MCP server integrates directly with Claude Code for seamless claim tracking during analysis sessions.
 
-**Example MCP client configuration** (`~/.claude/config.json`):
+#### 1. Register the MCP Server
+
+Add the OpenClaims server to your Claude Desktop configuration:
+
+**File location:** `~/Library/Application Support/Claude/claude_desktop_config.json`
+
+Add the following to your configuration:
 
 ```json
 {
+  "preferences": {
+    "coworkScheduledTasksEnabled": true,
+    "ccdScheduledTasksEnabled": true,
+    "sidebarMode": "epitaxy",
+    "coworkWebSearchEnabled": true
+  },
   "mcpServers": {
     "openclaims": {
-      "command": "python",
-      "args": ["/Users/farman/Documents/openclaims-agent-skills/mcp-server/server.py"],
-      "env": {}
+      "command": "python3",
+      "args": [
+        "/Users/farman/Documents/openclaims-agent-skills/mcp-server/server.py"
+      ]
     }
   }
 }
 ```
 
-Then in Claude Code:
+**Note:** Update the path in `args` to match your repository location.
+
+#### 2. Restart Claude Desktop
+
+Close and reopen Claude Desktop for the configuration to take effect.
+
+#### 3. Verify Tools Are Available
+
+The following tools should now be available in Claude Code sessions:
+- `emit_claim` - Create and persist claims
+- `query_claims` - Search claims by type, subject, confidence, date
+- `get_claim_lifecycle` - View claim event history
+- `get_claim_graph` - Build graph visualization data
+- `get_stats` - Get aggregation statistics
+
+#### 4. Test the Integration
+
+In a Claude Code session:
 
 ```
 User: Extract claims from this USBR report about Lake Powell levels
-Claude: <uses emit_claim tool>
+Claude: <uses emit_claim tool to create claim with source tracking>
 
 User: What claims do we have about Lake Powell?
 Claude: <uses query_claims tool with subjects=["Lake Powell"]>
 
 User: Show me the full history for claim clm_abc123
-Claude: <uses get_claim_lifecycle tool>
+Claude: <uses get_claim_lifecycle tool to display event timeline>
 ```
+
+### Using from Other MCP Clients
+
+For other MCP-compatible clients, use the same JSON-RPC stdio protocol:
+
+```json
+{
+  "mcpServers": {
+    "openclaims": {
+      "command": "python3",
+      "args": ["/path/to/mcp-server/server.py"]
+    }
+  }
+}
+```
+
+### Web Dashboard (Brutalist UI)
+
+A web dashboard is available for visualizing claims, exploring the graph, and viewing statistics.
+
+#### Starting the Dashboard
+
+```bash
+cd /Users/farman/Documents/openclaims-agent-skills/mcp-server/ui
+python3 serve.py
+```
+
+The dashboard will be available at **http://localhost:8080**
+
+#### Dashboard Views
+
+**Timeline View** (`/timeline`)
+- Chronological list of all claims
+- Filter by claim type, confidence, source type, or search text
+- Click any claim to view full lifecycle history
+- Shows confidence badges and subject tags
+
+**Graph View** (`/graph`)
+- D3.js force-directed graph visualization
+- Nodes: Claims (circles) and Sources (squares)
+- Edges: claim → source relationships
+- Color coding: Electric lime (#84ff00) for high-confidence claims and sources
+- Interactive: Drag nodes, zoom, pan
+- Filter by subject or max depth
+
+**Stats View** (`/stats`)
+- Aggregation statistics by claim type, confidence, source type
+- Visual bar charts showing distribution
+- Live counts and percentages
+
+#### Design Aesthetic
+
+The dashboard follows the **OpenClaims Brutalist Technical Aesthetic**:
+- IBM Plex Mono (monospace) + Space Grotesk (headings) typography
+- Electric lime (#84ff00) accent color
+- 2px solid borders with 6px box shadows
+- UPPERCASE_UNDERSCORE labels
+- Dark/light mode support via `prefers-color-scheme`
+
+See `ui/README.md` for more details.
 
 ## Available Tools
 
